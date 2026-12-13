@@ -1,0 +1,9 @@
+{
+  "name": "Hartek CNF Portal",
+  "short_name": "CNF Portal",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f4f8fc",
+  "theme_color": "#123b70",
+  "icons": []
+}

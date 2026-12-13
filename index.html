@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70"><link rel="manifest" href="manifest.json">
+<title>Hartek | Change Note Form Portal</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><div class="brand"><div class="logo">H</div><div><b>HARTEK POWER</b><small>CNF MANAGEMENT PORTAL</small></div></div><div class="topright"><span id="today"></span><button class="ghost" id="roleBtn">Role: Project Coordinator ▾</button></div></header>
+<div class="shell">
+<aside class="sidebar"><div class="nav-label">WORKSPACE</div>
+<button class="nav active" data-tab="dashboard">▦ <span>CNF Dashboard</span></button>
+<button class="nav" data-tab="generated">▤ <span>CNF Generated</span></button>
+<button class="nav" data-tab="prepare">＋ <span>CNF Preparation</span></button>
+<button class="nav" data-tab="closed">✓ <span>Closed CNFs</span></button>
+<button class="nav" data-tab="projects">▥ <span>All Projects</span></button>
+<div class="side-foot"><span class="live"></span> Local workspace active</div></aside>
+<main class="main">
+<section id="dashboard" class="page active"><div class="page-head"><div><p class="eyebrow">OVERVIEW</p><h1>CNF Dashboard</h1><p class="muted">Monitor change notes, approvals and closures.</p></div><button class="primary" data-go="prepare">＋ Create New CNF</button></div>
+<div class="stats"><article class="stat"><span>Total CNFs</span><strong id="sTotal">0</strong><small>All submitted notes</small></article><article class="stat"><span>Pending Approval</span><strong id="sPending">0</strong><small>Awaiting action</small></article><article class="stat"><span>With SCM</span><strong id="sScm">0</strong><small>Commercial closure</small></article><article class="stat"><span>Closed CNFs</span><strong id="sClosed">0</strong><small>Completed</small></article></div>
+<div class="panel"><div class="panel-head"><div><h2>Recent CNFs</h2><p class="muted">Latest activity across projects</p></div><button class="textbtn" data-go="generated">View all →</button></div><div id="recent"></div></div>
+</section>
+<section id="generated" class="page"><div class="page-head"><div><p class="eyebrow">TRACKING</p><h1>CNF Generated</h1><p class="muted">Current approval stage and status of submitted CNFs.</p></div><button class="primary" data-go="prepare">＋ Create CNF</button></div><div class="panel"><div class="filters"><input id="searchCNF" placeholder="Search CNF, project, vendor…"><select id="statusFilter"><option value="">All statuses</option><option>Pending Approval</option><option>With SCM</option><option>Rejected</option><option>Closed</option></select></div><div id="generatedList"></div></div></section>
+<section id="prepare" class="page"><div class="page-head"><div><p class="eyebrow">INITIATE CHANGE</p><h1>CNF Preparation</h1><p class="muted">Complete the change note and supporting calculation sheet.</p></div><span class="pill blue">CNF WORKFLOW</span></div>
+<form id="cnfForm" class="panel form-panel">
+<div class="section-title"><b>01</b><div><h2>CNF Details</h2><p class="muted">Project and purchase order information</p></div></div>
+<div class="form-grid"><label>CNF Type *<select id="type" required><option value="Supply">Supply related CNF</option><option value="Service">Service related CNF</option></select></label><label>Project Name *<select id="project" required></select></label><label>CNF Date<input id="cnfDate" type="date" required></label><label>Existing PO No. & Date<input id="po" placeholder="PO number / date"></label><label>Vendor Name<input id="vendor" placeholder="Vendor name"></label><label>Item / Work Description *<input id="description" required placeholder="Description of change"></label><label>Amendment No.<input id="amendment" placeholder="Amendment number"></label><label>Budget Status<select id="budget"><option>Within Budget</option><option>Beyond Budget</option><option>New item not in budget</option></select></label><label>CNF Amount (INR) *<input id="amount" type="number" min="0" step="0.01" required placeholder="0.00"></label><label>Reason for Change<select id="reason"><option>Quantity</option><option>Unit Rate</option><option>Delivery</option><option>Payment</option><option>Technical Specifications</option><option>Other</option></select></label></div>
+<div class="section-title"><b>02</b><div><h2>CNF Preparation Sheet</h2><p class="muted">Line items based on the uploaded CNF workbook structure.</p></div></div>
+<div class="table-wrap"><table id="itemsTable"><thead><tr><th>Sr.</th><th>Item / Work Description</th><th>UOM</th><th>Budget (₹)</th><th>Existing Qty</th><th>Existing Rate</th><th>Amended Qty</th><th>Amended Rate</th><th>Remarks</th><th></th></tr></thead><tbody id="itemRows"></tbody></table></div><button type="button" class="secondary" id="addItem">＋ Add line item</button>
+<div class="totals"><span>Existing value: <b id="oldTotal">₹0.00</b></span><span>Amended value: <b id="newTotal">₹0.00</b></span><span>Variation: <b id="variation">₹0.00</b></span></div>
+<div class="section-title"><b>03</b><div><h2>Impact & Supporting Documents</h2><p class="muted">Attach documents for review and approval.</p></div></div>
+<div class="form-grid"><label>Potential schedule impact<select id="schedule"><option>Undetermined</option><option>Yes</option><option>No</option></select></label><label>Impacted area<select id="impact"><option>Engineering</option><option>Procurement</option><option>Construction</option><option>Critical Path</option><option>Multiple</option></select></label><label class="wide">Reason / justification<textarea id="justification" rows="3" placeholder="Explain the requirement and impact…"></textarea></label><label>Next approver email ID *<input id="nextEmail" type="email" required placeholder="approver@company.com"></label><label>Additional reviewers (comma separated)<input id="reviewers" placeholder="engineering@…, bd@…"></label><label class="wide">Attach supporting files<input id="attachments" type="file" multiple><small class="hint">Files are attached to the CNF record in this browser. For production email delivery, configure backend SMTP and secure file storage.</small></label></div>
+<div class="form-actions"><button type="reset" class="secondary">Clear form</button><button type="submit" class="primary">Submit for Approval →</button></div></form></section>
+<section id="closed" class="page"><div class="page-head"><div><p class="eyebrow">COMPLETED</p><h1>Closed CNFs</h1><p class="muted">CNFs closed by SCM with final remarks or PO details.</p></div></div><div class="panel" id="closedList"></div></section>
+<section id="projects" class="page"><div class="page-head"><div><p class="eyebrow">PROJECT REGISTER</p><h1>All Projects</h1><p class="muted">Running project register. Creation is restricted to Project Head.</p></div><button class="primary" id="addProjectBtn">＋ Add Project</button></div><div class="panel"><div id="projectList"></div></div></section>
+</main></div>
+<div id="modal" class="modal"><div class="modal-card"><button class="close" id="closeModal">×</button><div id="modalBody"></div></div></div>
+<div id="toast" class="toast"></div><script src="app.js"></script>
+</body></html>
